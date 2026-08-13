@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fifth-grade figurative language vocabulary game with ten rotating game styles.">
+  <title>Figurative Language Quest</title>
+  <style>
+    :root{--ink:#26324a;--muted:#667085;--paper:#fffdf7;--purple:#7257d7;--purple2:#5940ba;--mint:#54c7a7;--gold:#f6c453;--coral:#f47f6b;--sky:#79c8e8;--line:#ddd7ef;--good:#198754;--bad:#b42318;--shadow:0 14px 35px rgba(47,38,91,.15)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#fff4bb 0 8%,transparent 9%),radial-gradient(circle at 90% 18%,#d6f5ed 0 10%,transparent 11%),linear-gradient(140deg,#f8f2ff,#eaf8ff 55%,#fff8dc)}
+    button{font:inherit}.app{width:min(920px,calc(100% - 28px));margin:0 auto;padding:24px 0 40px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.logo{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--purple);color:#fff;font-size:27px;box-shadow:var(--shadow);transform:rotate(-3deg)}
+    h1,h2,p{margin-top:0}h1{font-size:clamp(1.5rem,5vw,2.35rem);margin-bottom:2px}.subtitle{color:var(--muted);margin:0;font-size:.95rem}.sound{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer}
+    .panel{background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:26px;box-shadow:var(--shadow);padding:clamp(20px,5vw,36px)}.hidden{display:none!important}
+    .hero{text-align:center}.hero-art{font-size:56px;margin-bottom:10px}.hero h2{font-size:clamp(1.55rem,4vw,2.2rem);margin-bottom:10px}.hero p{max-width:640px;margin:0 auto 22px;color:var(--muted);line-height:1.55}.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}.chip{background:#f1edff;color:#513aa9;border-radius:999px;padding:7px 11px;font-weight:700;font-size:.82rem}
+    .primary,.secondary{border:0;border-radius:15px;padding:13px 20px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s}.primary{color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 7px 0 #3f2a91}.primary:hover,.secondary:hover,.choice:hover{transform:translateY(-2px)}.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #3f2a91}.secondary{background:#efeafb;color:#503b9e}.how{margin-top:16px;color:var(--muted);font-size:.86rem}
+    .topline{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:15px}.mode{font-weight:900;color:var(--purple2)}.score{font-weight:900}.progress-track{height:12px;background:#ece8f5;border-radius:999px;overflow:hidden;margin-bottom:25px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:inherit;transition:width .35s}
+    .quest-card{text-align:center}.mascot{font-size:45px;display:block;margin-bottom:7px}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--purple);font-size:.76rem;font-weight:900}.prompt{font-size:clamp(1.25rem,4vw,1.75rem);line-height:1.35;margin:10px auto 22px;max-width:700px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{min-height:60px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:#fff;color:var(--ink);font-weight:800;padding:12px;cursor:pointer;transition:.15s}.choice:focus-visible,.primary:focus-visible,.secondary:focus-visible,.sound:focus-visible{outline:4px solid #f6c453;outline-offset:3px}.choice.correct{background:#dff8e9;border-color:#49a36e;color:#12623a}.choice.wrong{background:#ffe5e2;border-color:#df6e64;color:#8d2018}.choice:disabled{cursor:default;transform:none}.feedback{min-height:58px;margin:18px auto 2px;font-weight:800;line-height:1.4}.feedback small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.next{margin-top:4px}
+    .results{text-align:center}.trophy{font-size:76px}.big-score{font-size:clamp(2rem,8vw,4rem);font-weight:900;color:var(--purple2);margin:5px 0}.stars{font-size:32px;letter-spacing:5px;margin-bottom:15px}.result-note{color:var(--muted);margin-bottom:25px}.recap{text-align:left;margin:26px 0 24px;padding:16px;background:#f8f6ff;border-radius:16px}.recap h3{margin:0 0 10px}.recap-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e6e0f4}.recap-row:last-child{border:0}.recap-row span:last-child{font-weight:900}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    footer{text-align:center;color:#726b81;font-size:.8rem;margin-top:16px}
+    @media(max-width:600px){.app{width:min(100% - 18px,920px);padding-top:10px}header{align-items:flex-start}.logo{width:43px;height:43px}.subtitle{display:none}.panel{border-radius:20px;padding:18px}.choices{grid-template-columns:1fr}.choice{min-height:54px}.topline{font-size:.85rem}.hero-art{font-size:46px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><div class="logo" aria-hidden="true">✦</div><div><h1>Figurative Language Quest</h1><p class="subtitle">Seven words. Ten adventures. A new challenge every time!</p></div></div>
+      <button id="soundBtn" class="sound" type="button" aria-pressed="true" aria-label="Turn sound off">🔊</button>
+    </header>
+
+    <section id="startScreen" class="panel hero">
+      <div class="hero-art" aria-hidden="true">🗺️ 📚</div>
+      <h2>Ready for a word adventure?</h2>
+      <p>Each quest covers every vocabulary word. Read a definition or example, then choose the correct type of figurative language. Your game style changes each session!</p>
+      <div class="chips" aria-label="Vocabulary words"><span class="chip">Simile</span><span class="chip">Metaphor</span><span class="chip">Personification</span><span class="chip">Onomatopoeia</span><span class="chip">Alliteration</span><span class="chip">Hyperbole</span><span class="chip">Idiom</span></div>
+      <button id="startBtn" class="primary" type="button">Start My Quest</button>
+      <p class="how">7 questions • 10 rotating game styles • score and review at the end</p>
+    </section>
+
+    <section id="gameScreen" class="panel hidden" aria-live="polite">
+      <div class="topline"><span id="modeLabel" class="mode"></span><span id="questionCount"></span><span id="scoreLabel" class="score">Score: 0</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div id="progress" class="progress"></div></div>
+      <div class="quest-card">
+        <span id="mascot" class="mascot" aria-hidden="true"></span><div id="eyebrow" class="eyebrow"></div><h2 id="prompt" class="prompt"></h2>
+        <div id="choices" class="choices"></div><div id="feedback" class="feedback" role="status"></div><button id="nextBtn" class="primary next hidden" type="button">Next Challenge</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="panel results hidden">
+      <div id="trophy" class="trophy" aria-hidden="true">🏆</div><h2>Quest Complete!</h2><div id="bigScore" class="big-score"></div><div id="stars" class="stars" aria-label="Achievement stars"></div><p id="resultNote" class="result-note"></p>
+      <div class="recap"><h3>Word-by-word recap</h3><div id="recapList"></div></div>
+      <div class="actions"><button id="playAgainBtn" class="primary" type="button">Play a Different Game</button><button id="homeBtn" class="secondary" type="button">Back to Start</button></div>
+    </section>
+    <footer>Progress stays on this device. No sign-in or student information needed.</footer>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    const TERMS = [
+      {word:'Simile',definition:'A comparison of two things using “like” or “as.”',examples:['The moon glowed like a night-light in the sky.','Maya was as busy as a bee before the party.','The snow felt as soft as a feather.']},
+      {word:'Metaphor',definition:'A comparison that says one thing is another, without using “like” or “as.”',examples:['The classroom was a zoo after the bell rang.','My little brother is a bouncing ball of energy.','The lake was a shiny mirror.']},
+      {word:'Personification',definition:'Giving human actions or feelings to something that is not human.',examples:['The wind whispered through the trees.','The alarm clock yelled at me to wake up.','The sun smiled down on the playground.']},
+      {word:'Onomatopoeia',definition:'A word that sounds like the noise it names.',examples:['Boom! The thunder shook the windows.','The bacon sizzled in the pan.','Buzz! A bee zipped past my ear.']},
+      {word:'Alliteration',definition:'Repeating the same beginning sound in nearby words.',examples:['Silly snakes slithered slowly south.','Peter packed purple pencils.','Tiny turtles tiptoed toward town.']},
+      {word:'Hyperbole',definition:'A huge exaggeration used for effect.',examples:['This backpack weighs a million pounds!','I waited forever for the bus.','I have told you a thousand times to clean your room.']},
+      {word:'Idiom',definition:'A phrase whose meaning is different from the exact words it uses.',examples:['That math test was a piece of cake.','Hold your horses; we are not ready yet.','Dad said it was time to hit the road.']}
+    ];
+    const MODES = [
+      {name:'Treasure Trail',icon:'🗺️',lead:'Follow the clue'}, {name:'Space Mission',icon:'🚀',lead:'Decode the space signal'},
+      {name:'Jungle Rescue',icon:'🐒',lead:'Solve the jungle riddle'}, {name:'Castle Quest',icon:'🏰',lead:'Unlock the castle door'},
+      {name:'Undersea Search',icon:'🐠',lead:'Explore the ocean clue'}, {name:'Superhero Training',icon:'🦸',lead:'Power up with the right word'},
+      {name:'Dino Dig',icon:'🦕',lead:'Unearth the correct answer'}, {name:'Mystery Lab',icon:'🔎',lead:'Crack the case'},
+      {name:'Carnival Challenge',icon:'🎡',lead:'Win the word-game prize'}, {name:'Robot Factory',icon:'🤖',lead:'Program the correct response'}
+    ];
+    const $ = id => document.getElementById(id);
+    const screens = ['startScreen','gameScreen','resultScreen'];
+    let questions=[], current=0, score=0, answers=[], mode=null, soundOn=true, locked=false;
+    const shuffle = a => {const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b;};
+    function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id)); window.scrollTo({top:0,behavior:'smooth'});}
+    function pickMode(){
+      let bag; try{bag=JSON.parse(localStorage.getItem('flq-mode-bag')||'[]');}catch(e){bag=[];}
+      bag=bag.filter(n=>Number.isInteger(n)&&n>=0&&n<MODES.length);
+      if(!bag.length){bag=shuffle(MODES.map((_,i)=>i)); const last=Number(localStorage.getItem('flq-last-mode')); if(bag.length>1&&bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]];}
+      const index=bag.shift(); localStorage.setItem('flq-mode-bag',JSON.stringify(bag)); localStorage.setItem('flq-last-mode',String(index)); return MODES[index];
+    }
+    function buildQuestions(){
+      return shuffle(TERMS).map((term,i)=>{
+        const useDefinition=i%2===0; const text=useDefinition?term.definition:term.examples[Math.floor(Math.random()*term.examples.length)];
+        const wrong=shuffle(TERMS.filter(t=>t.word!==term.word)).slice(0,3).map(t=>t.word);
+        return {term,text,type:useDefinition?'Definition Detective':'Example Explorer',choices:shuffle([term.word,...wrong])};
+      });
+    }
+    function startGame(){mode=pickMode();questions=buildQuestions();current=0;score=0;answers=[];$('modeLabel').textContent=mode.icon+' '+mode.name;show('gameScreen');renderQuestion();}
+    function renderQuestion(){
+      locked=false;const q=questions[current];$('questionCount').textContent=`${current+1} of ${questions.length}`;$('scoreLabel').textContent=`Score: ${score}`;$('progress').style.width=`${current/questions.length*100}%`;$('progress').parentElement.setAttribute('aria-valuenow',current);$('mascot').textContent=mode.icon;$('eyebrow').textContent=`${q.type} • ${mode.lead}`;$('prompt').textContent=q.text;$('feedback').innerHTML='';$('nextBtn').classList.add('hidden');
+      const box=$('choices');box.innerHTML='';q.choices.forEach(word=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=word;b.addEventListener('click',()=>answer(word,b));box.appendChild(b);});
+    }
+    function answer(word,button){
+      if(locked)return;locked=true;const q=questions[current];const ok=word===q.term.word;if(ok)score+=100;answers.push({word:q.term.word,ok});
+      [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent===q.term.word)b.classList.add('correct');});if(!ok)button.classList.add('wrong');
+      $('scoreLabel').textContent=`Score: ${score}`;$('feedback').innerHTML=ok?`✅ Great job! <strong>${q.term.word}</strong> is correct.<small>${q.term.definition}</small>`:`💡 Nice try! The answer is <strong>${q.term.word}</strong>.<small>${q.term.definition}</small>`;
+      $('nextBtn').textContent=current===questions.length-1?'See My Score':'Next Challenge';$('nextBtn').classList.remove('hidden');beep(ok);
+    }
+    function next(){current++;if(current<questions.length)renderQuestion();else finish();}
+    function finish(){
+      $('progress').style.width='100%';const correct=answers.filter(a=>a.ok).length;const pct=Math.round(correct/questions.length*100);$('bigScore').textContent=`${score} points`;$('stars').textContent=correct===7?'⭐⭐⭐':correct>=5?'⭐⭐☆':correct>=3?'⭐☆☆':'🌱';$('trophy').textContent=correct===7?'🏆':correct>=5?'🥇':correct>=3?'🥈':'🌟';$('resultNote').textContent=correct===7?'Perfect score! You are a figurative language champion!':correct>=5?'Excellent work! Your word skills are shining.':correct>=3?'Good progress! Every game makes your skills stronger.':'You finished the quest! Review the words and try another adventure.';
+      $('recapList').innerHTML=answers.map(a=>`<div class="recap-row"><span>${a.ok?'✅':'🔁'} ${a.word}</span><span>${a.ok?'Correct':'Practice again'}</span></div>`).join('');show('resultScreen');
+    }
+    function beep(ok){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?620:220;g.gain.setValueAtTime(.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.18);}catch(e){}}
+    $('startBtn').addEventListener('click',startGame);$('playAgainBtn').addEventListener('click',startGame);$('nextBtn').addEventListener('click',next);$('homeBtn').addEventListener('click',()=>show('startScreen'));$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';$('soundBtn').setAttribute('aria-pressed',String(soundOn));$('soundBtn').setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');});
+  })();
+  </script>
+</body>
+</html>
